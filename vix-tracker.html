@@ -195,6 +195,42 @@
   .shoppa-corner-tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
   .shoppa-corner-br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
 
+  /* ===== VOL DIVERGENCE TAB (added; all rules are vd- prefixed and touch nothing else) ===== */
+  /* Phones only: three tabs do not fit beside the title, so the tab row drops below it. Desktop is unchanged. */
+  @media (max-width: 720px) {
+    .shoppa-header-inner { flex-wrap: wrap; }
+    .shoppa-right { width: 100%; flex-shrink: 1; }
+    .tabs { flex-wrap: wrap; }
+  }
+  .vd-banner { padding: 16px 20px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .vd-banner-label { font-size: 16px; font-weight: 800; letter-spacing: 0.06em; }
+  .vd-banner-sub { font-size: 12px; color: #e0e0e4; margin-top: 4px; line-height: 1.5; }
+  .vd-banner-right { font-size: 11px; color: #c8c8cc; text-align: right; line-height: 1.6; margin-left: auto; }
+  .vd-note { border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 12px; line-height: 1.6; color: #e0e0e4; }
+  .vd-note.warn { background: rgba(255,214,10,0.07); border: 1px solid rgba(255,214,10,0.35); }
+  .vd-note.bad { background: rgba(255,69,58,0.08); border: 1px solid rgba(255,69,58,0.4); }
+  .vd-note.info { background: rgba(90,200,250,0.07); border: 1px solid rgba(90,200,250,0.3); }
+  .vd-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .vd-panel { background: #3a3a3c; border: 1px solid #545458; border-radius: 8px; padding: 14px 16px; }
+  .vd-panel.on-bull { border: 2px solid rgba(48,209,88,0.7); background: rgba(48,209,88,0.08); }
+  .vd-panel.on-bear { border: 2px solid rgba(255,159,10,0.75); background: rgba(255,159,10,0.09); }
+  .vd-panel.off { opacity: 0.72; }
+  .vd-panel-num { font-size: 10px; color: #a8a8ac; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .vd-panel-name { font-size: 13px; font-weight: 700; color: #ffffff; margin: 3px 0 8px; }
+  .vd-panel-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+  .vd-panel-unit { font-size: 11px; color: #b8b8bc; font-weight: 500; margin-left: 5px; }
+  .vd-panel-flag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; margin-top: 8px; }
+  .vd-panel-text { font-size: 11.5px; color: #d0d0d4; margin-top: 8px; line-height: 1.55; }
+  .vd-details { background: rgba(255,255,255,0.02); border: 1px solid #2a2a2e; border-radius: 6px; padding: 8px 12px; margin: 8px 0 16px 0; font-size: 12.5px; color: #d0d0d4; line-height: 1.55; }
+  .vd-details summary { cursor: pointer; color: #5ac8fa; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 11.5px; user-select: none; outline: none; }
+  .vd-details .vd-body { padding: 10px 4px 4px 4px; }
+  .vd-details ul, .vd-details ol { margin: 6px 0 10px 18px; padding: 0; }
+  .vd-details strong { color: #ffffff; }
+  .vd-details table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11.5px; }
+  .vd-details th { text-align: left; padding: 5px 8px; color: #a8a8ac; font-weight: 600; border-bottom: 1px solid #444; }
+  .vd-details td { padding: 5px 8px; border-bottom: 1px solid #3a3a3e; vertical-align: top; }
+  .vd-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.06em; white-space: nowrap; }
+
 </style>
 <script>window.__VIX_DATA__ = {"history": [{"date": "2026-03-03", "contracts": {"VXK26": 22.4, "VXM26": 22.35, "VXN26": 22.65, "VXQ26": 22.75}, "vix": 23.57, "vix9d": 24.61, "vvix": 116.04, "_session": "close"}, {"date": "2026-03-04", "contracts": {"VXK26": 21.6, "VXM26": 21.7, "VXN26": 22.2, "VXQ26": 22.35}, "vix": 21.15, "vix9d": 20.6, "vvix": 106.7, "_session": "close"}, {"date": "2026-03-05", "contracts": {"VXK26": 22.1, "VXM26": 22.15, "VXN26": 22.65, "VXQ26": 22.7}, "vix": 21.15, "vix9d": 23.02, "vvix": 113.74, "_session": "close"}, {"date": "2026-03-06", "contracts": {"VXK26": 23.8, "VXM26": 23.45, "VXN26": 23.55, "VXQ26": 23.45}, "vix": 29.49, "vix9d": 31.01, "vvix": 140.07, "_session": "close"}, {"date": "2026-03-07", "contracts": {"VXK26": 23.55, "VXM26": 23.2, "VXN26": 23.4, "VXQ26": 23.3}, "vix": 29.49, "vix9d": 31.01, "vvix": 140.07, "_session": "close"}, {"date": "2026-03-09", "contracts": {"VXK26": 22.6, "VXM26": 22.6, "VXN26": 23.0, "VXQ26": 23.05}, "vix": 25.67, "vix9d": 28.52, "vvix": 120.52, "_session": "close"}, {"date": "2026-03-10", "contracts": {"VXK26": 23.5, "VXM26": 23.35, "VXN26": 23.6}, "vix": 24.61, "vix9d": 26.25, "vvix": 123.12, "_session": "close"}, {"date": "2026-03-11", "contracts": {"VXK26": 23.2, "VXM26": 23.15, "VXN26": 23.45}, "vix": 24.74, "vix9d": 25.14, "vvix": 124.39, "_session": "close"}, {"date": "2026-03-12", "contracts": {"VXK26": 23.7, "VXM26": 23.45, "VXN26": 23.7}, "vix": 26.55, "vix9d": 27.93, "vvix": 128.45, "_session": "close"}, {"date": "2026-03-13", "contracts": {"VXK26": 23.85, "VXM26": 23.75, "VXN26": 23.95}, "vix": 27.35, "vix9d": 28.59, "vvix": 131.21, "_session": "close"}, {"date": "2026-03-16", "contracts": {"VXK26": 23.0, "VXM26": 22.95, "VXN26": 23.3}, "vix": 24.08, "vix9d": 25.09, "vvix": 119.25, "_session": "close"}, {"date": "2026-03-17", "contracts": {"VXK26": 22.65, "VXM26": 22.75, "VXN26": 23.1, "VXQ26": 23.2}, "vix": 22.48, "vix9d": 22.81, "vvix": 109.63, "_session": "close"}, {"date": "2026-03-18", "contracts": {"VXK26": 24.05, "VXM26": 23.75, "VXN26": 23.9, "VXQ26": 23.8}, "vix": 24.0, "vix9d": 24.6, "vvix": 122.54, "_session": "close"}, {"date": "2026-03-19", "contracts": {"VXJ26": 24.3, "VXK26": 23.75, "VXM26": 23.65, "VXN26": 23.8, "VXQ26": 23.8}, "vix": 24.78, "vix9d": 24.75, "vvix": 122.8, "_session": "close"}, {"date": "2026-03-20", "contracts": {"VXJ26": 25.65, "VXK26": 24.7, "VXM26": 24.4, "VXN26": 24.45, "VXQ26": 24.3}, "vix": 27.33, "vix9d": 27.51, "vvix": 128.5, "_session": "close"}, {"date": "2026-03-22", "contracts": {"VXJ26": 26.4, "VXK26": 25.0, "VXM26": 24.5, "VXN26": 24.45, "VXQ26": 24.25}, "vix": 26.78, "vix9d": 27.56, "vvix": 126.28, "_session": "test"}, {"date": "2026-03-23", "contracts": {"VXJ26": 24.05, "VXK26": 23.55, "VXM26": 23.4, "VXN26": 23.6, "VXQ26": 23.55}, "vix": 27.05, "vix9d": 27.05, "vvix": 122.01, "_vix_estimated": true, "_session": "close"}, {"date": "2026-03-24", "contracts": {"VXJ26": 25.0, "VXK26": 24.2, "VXM26": 23.9, "VXN26": 23.9, "VXQ26": 23.8}, "vix": 27.09, "vix9d": 28.54, "vvix": 125.27, "_session": "close"}, {"date": "2026-03-25", "contracts": {"VXJ26": 24.6, "VXK26": 23.95, "VXM26": 23.65, "VXN26": 23.75, "VXQ26": 23.65}, "vix": 26.22, "vix9d": 26.22, "vvix": 120.49, "_vix_estimated": true, "_session": "close"}, {"date": "2026-03-26", "contracts": {"VXJ26": 26.1, "VXK26": 24.95, "VXM26": 24.45, "VXN26": 24.35, "VXQ26": 24.15}, "vix": 28.21, "vix9d": 28.47, "vvix": 126.32, "_session": "close"}, {"date": "2026-03-27", "contracts": {"VXJ26": 28.1, "VXK26": 26.3, "VXM26": 25.45, "VXN26": 25.2, "VXQ26": 24.8}, "vix": 30.98, "vix9d": 30.92, "vvix": 130.85, "_session": "close"}, {"date": "2026-03-28", "contracts": {"VXJ26": 28.3, "VXK26": 26.35, "VXM26": 25.6, "VXN26": 25.25, "VXQ26": 24.9}, "vix": 31.05, "vix9d": 30.14, "vvix": 132.45, "_session": "test"}, {"date": "2026-03-30", "contracts": {"VXJ26": 28.5, "VXK26": 26.65, "VXM26": 25.85, "VXN26": 25.5, "VXQ26": 25.0}, "vix": 31.32, "vix9d": 31.45, "vvix": 129.76, "_session": "close"}, {"date": "2026-03-31", "contracts": {"VXJ26": 25.6, "VXK26": 24.75, "VXM26": 24.5, "VXN26": 24.45, "VXQ26": 24.25}, "vix": 26.12, "vix9d": 25.3, "vvix": 117.62, "_session": "close"}, {"date": "2026-04-01", "contracts": {"VXJ26": 24.7, "VXK26": 24.2, "VXM26": 24.05, "VXN26": 24.15, "VXQ26": 24.05}, "vix": 24.78, "vix9d": 23.78, "vvix": 116.7, "_session": "close"}, {"date": "2026-04-02", "contracts": {"VXJ26": 25.45, "VXK26": 24.45, "VXM26": 24.0, "VXN26": 24.05, "VXQ26": 23.9}, "vix": 24.55, "vix9d": 24.55, "vvix": 118.11, "_vix_estimated": true, "_session": "open"}, {"date": "2026-04-03", "contracts": {"VXJ26": 24.9, "VXK26": 24.15, "VXM26": 23.9, "VXN26": 23.9, "VXQ26": 23.75}, "vix": 23.87, "vix9d": 22.14, "vvix": 115.45, "_session": "close"}, {"date": "2026-04-06", "contracts": {"VXJ26": 24.15, "VXK26": 23.55, "VXM26": 23.35, "VXN26": 23.5, "VXQ26": 23.45}, "vix": 24.41, "vix9d": 24.11, "vvix": 113.81, "_session": "close"}, {"date": "2026-04-07", "contracts": {"VXJ26": 26.15, "VXK26": 24.6, "VXM26": 24.05, "VXN26": 24.05, "VXQ26": 23.85}, "vix": 27.43, "vix9d": 29.32, "vvix": 119.41, "_session": "close"}, {"date": "2026-04-08", "contracts": {"VXJ26": 21.8, "VXK26": 21.9, "VXM26": 22.05, "VXN26": 22.55, "VXQ26": 22.7}, "vix": 20.87, "vix9d": 27.78, "vvix": 117.3, "_session": "test"}, {"date": "2026-04-09", "contracts": {"VXJ26": 20.5, "VXK26": 21.35, "VXM26": 21.65, "VXN26": 22.15, "VXQ26": 22.25}, "vix": 19.74, "vix9d": 16.97, "vvix": 105.56, "_session": "close"}, {"date": "2026-04-10", "contracts": {"VXJ26": 20.6, "VXK26": 21.6, "VXM26": 21.85, "VXN26": 22.3, "VXQ26": 22.45}, "vix": 19.89, "vix9d": 17.74, "vvix": 108.91, "_session": "close"}], "currentEntry": {"date": "2026-04-10", "contracts": {"VXJ26": 20.6, "VXK26": 21.6, "VXM26": 21.85, "VXN26": 22.3, "VXQ26": 22.45}, "vix": 19.89, "vix9d": 17.74, "vvix": 108.91, "_session": "close"}, "contractInfo": {"contracts": ["VXJ26", "VXK26", "VXM26", "VXN26", "VXQ26"], "labels": {"VXJ26": "Apr26", "VXK26": "May26", "VXM26": "Jun26", "VXN26": "Jul26", "VXQ26": "Aug26"}}};</script>
 </head>
@@ -218,6 +254,7 @@
       <div class="tabs">
         <button class="tab active" id="tab-dashboard" onclick="switchView('dashboard')">DASHBOARD</button>
         <button class="tab" id="tab-history" onclick="switchView('history')">HISTORY</button>
+        <button class="tab" id="tab-voldiv" onclick="switchView('voldiv')" title="Vol Divergence monitor">VOL DIV</button>
       </div>
     </div>
   </div>
@@ -297,6 +334,11 @@
 
 <div id="view-history" style="display:none">
   <div id="history-content"></div>
+</div>
+
+<!-- Vol Divergence tab (added). Separate SPX timing read; it does not feed the regime banners or the 1-3-1 score. -->
+<div id="view-voldiv" style="display:none">
+  <div id="voldiv-content"></div>
 </div>
 
 <div class="footer">
@@ -613,7 +655,10 @@ function switchView(v) {
   document.getElementById("view-history").style.display = v === "history" ? "" : "none";
   document.getElementById("tab-dashboard").className = "tab" + (v === "dashboard" ? " active" : "");
   document.getElementById("tab-history").className = "tab" + (v === "history" ? " active" : "");
+  document.getElementById("view-voldiv").style.display = v === "voldiv" ? "" : "none";
+  document.getElementById("tab-voldiv").className = "tab" + (v === "voldiv" ? " active" : "");
   if (v === "history") renderHistory();
+  if (v === "voldiv") renderVolDiv();
 }
 
 function metricHTML(label, value, opts = {}) {
@@ -1253,6 +1298,247 @@ function renderHistory() {
 }
 
 loadData().then(() => render());
+</script>
+<script>
+// ========== VOL DIVERGENCE TAB (added) ==========
+// Self-contained: reads voldiv_data.json from the same Gist as vix_data.json, written by the
+// server job (/opt/shoppa/voldiv). It never touches history/current/CONTRACTS or any function above.
+const VD_URL = "https://gist.githubusercontent.com/shoppafund/8587f837671a715be4f34f686abc7355/raw/voldiv_data.json";
+let vdData = null, vdState = "idle", vdCharts = [];
+
+function vdEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function vdNum(v, d) { return (typeof v === "number" && isFinite(v)) ? v.toFixed(d == null ? 2 : d) : "—"; }
+function vdSigned(v, d) { return (typeof v === "number" && isFinite(v)) ? (v > 0 ? "+" : "") + v.toFixed(d == null ? 2 : d) : "—"; }
+
+async function vdLoad() {
+  vdState = "loading";
+  try {
+    if (window.__VOLDIV_DATA__) { vdData = window.__VOLDIV_DATA__; vdState = "ok"; return; }
+    const r = await fetch(VD_URL + "?t=" + Date.now());
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.status && Array.isArray(d.history)) { vdData = d; vdState = "ok"; return; }
+      vdState = "bad"; return;
+    }
+    vdState = r.status === 404 ? "missing" : "error";
+  } catch (e) { vdState = "error"; }
+}
+
+// Calendar days between the data date and today in New York. Weekends make 3 normal on a Monday.
+function vdAgeDays(dateStr) {
+  const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const today = Date.UTC(ny.getFullYear(), ny.getMonth(), ny.getDate());
+  const p = dateStr.split("-").map(Number);
+  return Math.round((today - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000);
+}
+function vdAgo(iso) {
+  const t = Date.parse(iso); if (isNaN(t)) return "";
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 90) return m + " min ago";
+  if (m < 48 * 60) return Math.round(m / 60) + " h ago";
+  return Math.round(m / 1440) + " days ago";
+}
+
+function vdHowTo(title, bodyHtml) {
+  return `<details class="vd-details"><summary>${title}</summary><div class="vd-body">${bodyHtml}</div></details>`;
+}
+
+function vdPanelCard(n, key, st, d) {
+  const names = { p1: "Spot-vol beta", p2: "Same-level retest", p3: "VVIX", p4: "Fixed-strike IV" };
+  const p = (st.panels || {})[names[key]] || {};
+  const bull = st.side === "bull";
+  const scored = st.day_type === "selloff" || st.day_type === "rally";
+  const th = d.thresholds || {};
+  let val = "—", unit = "", text = "";
+  if (key === "p1") {
+    val = vdSigned(p.value, 2); unit = "z";
+    text = "How unusual today's VIX change was for an SPX move this size, measured against the last " + vdEsc(th.beta_window) + " days. Negative = VIX rose less (or fell more) than normal.";
+  } else if (key === "p2") {
+    val = p.available ? vdNum(p.value, 0) + " / 3" : "—"; unit = p.available ? "gauges" : "";
+    text = p.available
+      ? "SPX is back within " + vdNum(th.retest_band_pct, 1) + "% of its level on " + vdEsc(st.retest_reference || "a prior swing") + ". Count of VIX, VVIX and VIX/VIX3M that are " + (bull ? "lower" : "higher") + " now than then."
+      : "No earlier " + (bull ? "swing low or selloff day" : "swing high or rally day") + " within " + vdNum(th.retest_band_pct, 1) + "% of today's SPX level in the last 60 days, so there is nothing to compare.";
+  } else if (key === "p3") {
+    val = vdSigned(p.value, 2); unit = "VVIX pts";
+    text = "Today's change in VVIX, the price of options on VIX itself. Reaction vs normal: z = " + vdSigned(st.z_vvix, 2) + ".";
+  } else {
+    const fs = st.fixed_strike || {}, p4 = d.panel4 || {};
+    val = vdSigned(p.value, 2); unit = "vol pts";
+    text = p.available
+      ? "30-day IV at the " + vdNum(fs.atm_strike, 0) + " strike (yesterday's at-the-money) vs yesterday. Downside put strike " + vdNum(fs.put_strike, 0) + ": " + vdSigned(fs.put_change_vol_pts, 2) + " vol pts."
+      : "Needs an option snapshot from yesterday and today. Days collected so far: " + vdEsc(p4.days_collected == null ? 0 : p4.days_collected) + (p4.last_collect_date ? " (last " + vdEsc(p4.last_collect_date) + ")" : "") + ".";
+  }
+  let cls = "vd-panel", flag;
+  if (!p.available) { cls += " off"; flag = `<span class="vd-panel-flag" style="color:#a8a8ac;background:rgba(255,255,255,0.06)">NO DATA</span>`; }
+  else if (!scored) { cls += " off"; flag = `<span class="vd-panel-flag" style="color:#a8a8ac;background:rgba(255,255,255,0.06)">NOT SCORED TODAY</span>`; }
+  else if (p.flag) { cls += bull ? " on-bull" : " on-bear"; flag = `<span class="vd-panel-flag" style="color:${bull ? "#30d158" : "#ff9f0a"};background:${bull ? "rgba(48,209,88,0.16)" : "rgba(255,159,10,0.16)"}">AGREES</span>`; }
+  else { flag = `<span class="vd-panel-flag" style="color:#c8c8cc;background:rgba(255,255,255,0.06)">DOES NOT AGREE</span>`; }
+  return `<div class="${cls}">
+    <div class="vd-panel-num">Check ${n}</div>
+    <div class="vd-panel-name">${names[key]}</div>
+    <div><span class="vd-panel-val">${val}</span><span class="vd-panel-unit">${unit}</span></div>
+    ${flag}
+    <div class="vd-panel-text">${text}</div>
+  </div>`;
+}
+
+function renderVolDiv() {
+  const el = document.getElementById("voldiv-content");
+  if (!el) return;
+  vdCharts.forEach(c => { try { c.destroy(); } catch (e) {} }); vdCharts = [];
+  if (vdState === "idle") { el.innerHTML = '<div class="empty-msg">Loading Vol Divergence data…</div>'; vdLoad().then(renderVolDiv); return; }
+  if (vdState === "loading") { el.innerHTML = '<div class="empty-msg">Loading Vol Divergence data…</div>'; return; }
+  if (vdState !== "ok") {
+    const why = vdState === "missing"
+      ? "The server has not published <code>voldiv_data.json</code> to the Gist yet. Once the Vol Divergence job is installed on the server and has run once, this tab fills in."
+      : vdState === "bad" ? "The published file was not in the expected format."
+      : "Could not reach the Gist. Check the connection and reload.";
+    el.innerHTML = `<div class="section-header">Vol Divergence</div><div class="info-box">${why}</div>
+      <div><button class="btn-refresh" onclick="vdState='idle';renderVolDiv()">RETRY</button></div>`;
+    return;
+  }
+
+  const d = vdData, st = d.status, th = d.thresholds || {}, p4 = d.panel4 || {};
+  const bull = st.side === "bull";
+  const age = vdAgeDays(st.date);
+  const stale = age > 4;
+
+  // ---- headline banner
+  let color, label, sub;
+  if (st.signal === "BOUNCE") {
+    color = "#30d158"; label = "BOUNCE — SELLOFF WITHOUT FEAR";
+    sub = `SPX fell ${vdNum(Math.abs(st.spx_ret_pct), 2)}% but option traders did not pay up for protection. ${st.flags} of ${st.panels_available} checks agree.`;
+  } else if (st.signal === "BOUNCE FAILING") {
+    color = "#ff9f0a"; label = "BOUNCE FAILING — RALLY, FEAR STILL BID";
+    sub = `SPX rose ${vdNum(st.spx_ret_pct, 2)}% but volatility did not come down. Protection is being bought into strength. ${st.flags} of ${st.panels_available} checks agree.`;
+  } else if (st.day_type === "selloff" || st.day_type === "rally") {
+    color = "#c8c8cc"; label = "NO DIVERGENCE";
+    sub = `${st.day_type === "selloff" ? "Selloff" : "Rally"} day (SPX ${vdSigned(st.spx_ret_pct, 2)}%), and volatility reacted about as expected. ${st.flags} of ${st.panels_available} checks agree; ${vdEsc(th.min_flags)} are needed.`;
+  } else {
+    color = "#8a8a8e"; label = "QUIET DAY — NOTHING TO SCORE";
+    sub = `SPX ${vdSigned(st.spx_ret_pct, 2)}%. The monitor only scores selloff days (${vdNum(th.down_day_pct, 2)}% or worse) and rally days (${vdSigned(th.up_day_pct, 2)}% or better).`;
+  }
+  const quality = st.quality === "partial" ? ` <span class="vd-tag" style="color:#ffd60a;background:rgba(255,214,10,0.15)">PARTIAL — fewer than ${vdEsc(th.min_flags)} checks had data</span>` : "";
+
+  let html = "";
+  if (stale) html += `<div class="vd-note bad"><strong style="color:#ff453a">STALE DATA.</strong> The latest reading is from ${vdEsc(st.date)}, ${age} days ago. The server job may have stopped. Do not rely on this tab until it updates.</div>`;
+  (d.notes || []).forEach(n => { html += `<div class="vd-note bad">${vdEsc(n)}</div>`; });
+  html += `<div class="vd-banner" style="background:${color}14;border:1px solid ${color}55">
+      <div>
+        <div class="vd-banner-label" style="color:${color}">${label}${quality}</div>
+        <div class="vd-banner-sub">${sub}</div>
+      </div>
+      <div class="vd-banner-right">Close of <strong style="color:#ffffff">${vdEsc(st.date)}</strong><br>updated ${vdEsc(vdAgo(d.generated_utc))}</div>
+    </div>`;
+  if (!th.calibrated) html += `<div class="vd-note warn"><strong style="color:#ffd60a">NOT CALIBRATED.</strong> Every threshold here is a starting value that has not been backtested on real data. Treat this as information, not a trade trigger. It is not part of the 1-3-1 Entry Readiness score.</div>`;
+
+  html += `<div class="metrics">
+      ${metricHTML("SPX", vdNum(st.spx, 0))}
+      ${metricHTML("SPX Day %", st.spx_ret_pct)}
+      ${metricHTML("VIX", vdNum(st.vix, 2))}
+      ${metricHTML("VVIX", vdNum(st.vvix, 1))}
+      ${metricHTML("VIX/VIX3M", vdNum(st.vix_vix3m, 2), { sub: st.vix_vix3m > 1 ? "above 1 = stress" : "below 1 = calm" })}
+    </div>`;
+
+  html += vdHowTo("How to read this tab", `
+    <div><strong>What it asks:</strong> when the S&amp;P 500 makes a big move, did option traders react the way they normally do?</div>
+    <ul>
+      <li><strong style="color:#30d158">BOUNCE</strong> — SPX sold off (${vdNum(th.down_day_pct, 2)}% or worse) but traders did <em>not</em> pay up for protection. The selloff is more likely to reverse.</li>
+      <li><strong style="color:#ff9f0a">BOUNCE FAILING</strong> — SPX rallied (${vdSigned(th.up_day_pct, 2)}% or better) but volatility did <em>not</em> come down. Someone is buying protection into the rally, so it is more likely to fade.</li>
+      <li><strong>NO DIVERGENCE</strong> — a big move, and volatility behaved normally. No message.</li>
+      <li><strong>QUIET DAY</strong> — the move was too small to score. The four checks below still show their numbers but are greyed out.</li>
+    </ul>
+    <div><strong>How it decides:</strong> four independent checks run after the close. At least ${vdEsc(th.min_flags)} must agree. If fewer than ${vdEsc(th.min_flags)} checks have data, all that do (at least 2) must agree, and the signal is marked PARTIAL.</div>
+    <div style="margin-top:8px"><strong>What it is not:</strong> it is a short-term SPX timing read (days to weeks). It says nothing about contango or backwardation, and it does not change the regime banners, the Signal Checklist or the 1-3-1 score on the Dashboard tab.</div>
+    <div style="margin-top:8px"><strong>Do not confuse it with</strong> the orange "VVIX/VIX divergence" banner that can appear above. That banner is a VIX pin warning from the Dashboard. This tab is a different measurement.</div>
+    <div style="margin-top:8px"><strong>Timing:</strong> it uses daily closes, so during the trading day this tab shows the previous close. Check the "Close of" date at the top right.</div>`);
+
+  html += `<div class="section-header">The Four Checks${st.day_type === "selloff" || st.day_type === "rally" ? " — " + (bull ? "selloff day" : "rally day") : ""}</div>
+    <div class="vd-panels">${["p1", "p2", "p3", "p4"].map((k, i) => vdPanelCard(i + 1, k, st, d)).join("")}</div>`;
+
+  html += vdHowTo("How to read the four checks", `
+    <table>
+      <tr><th>Check</th><th>Plain meaning</th><th>Agrees on a selloff day when</th><th>Agrees on a rally day when</th></tr>
+      <tr><td><strong>1 Spot-vol beta</strong></td><td>Did VIX move as much as it normally does for an SPX move this size?</td><td>z is ${vdNum(-th.resid_z, 1)} or lower (VIX rose much less than normal)</td><td>z is ${vdSigned(th.resid_z, 1)} or higher (VIX fell much less than normal)</td></tr>
+      <tr><td><strong>2 Same-level retest</strong></td><td>Last time SPX stood at this level, was fear higher or lower?</td><td>VIX, VVIX and VIX/VIX3M are all lower than at the prior low</td><td>all three are higher than at the prior high</td></tr>
+      <tr><td><strong>3 VVIX</strong></td><td>Are traders buying options on VIX itself, the panic hedge?</td><td>VVIX is flat or down, or far below its normal reaction</td><td>VVIX is flat or up, or far above its normal reaction</td></tr>
+      <tr><td><strong>4 Fixed-strike IV</strong></td><td>Did the price of one specific option actually change, with the strike held fixed?</td><td>IV at yesterday's at-the-money strike rose ${vdNum(th.fs_flat_vol_pts, 1)} vol pts or less</td><td>that IV did not fall</td></tr>
+    </table>
+    <div><strong>z</strong> is a standard-deviation score: 0 = a normal reaction, ±1 = unusual, ±2 = rare.</div>
+    <div style="margin-top:6px"><strong>Why check 4 matters:</strong> VIX can rise just because SPX moved along the skew, without anyone paying more. Holding the strike fixed removes that effect. It is the most direct check and the hardest to feed: it needs a live SPX option snapshot from the server every day at 16:08 New York time.</div>
+    <div style="margin-top:6px"><strong>Check 4 history:</strong> ${vdEsc(p4.days_collected == null ? 0 : p4.days_collected)} days collected. It uses the simple ${vdNum(th.fs_flat_vol_pts, 1)} vol-point rule until ${vdEsc(p4.z_score_needs)} selloff days (or rally days) have data, then switches to a z-score. Selloff days with data: ${vdEsc(p4.selloff_days_with_data)}; rally days: ${vdEsc(p4.rally_days_with_data)}.</div>
+    <div style="margin-top:6px"><strong>NO DATA</strong> means the check could not be computed that day. <strong>NOT SCORED TODAY</strong> means the day was too quiet to count.</div>`);
+
+  html += `<div class="section-header">SPX and Signals (${d.history.length} sessions)</div>
+    <div class="chart-box"><canvas id="vdSpxChart" height="150"></canvas></div>
+    <div class="section-header">VIX Reaction Score (check 1)</div>
+    <div class="chart-box"><canvas id="vdZChart" height="110"></canvas></div>`;
+  html += vdHowTo("How to read these charts", `
+    <ul>
+      <li><strong>Top chart:</strong> the white line is the SPX close. A <strong style="color:#30d158">green triangle</strong> marks a BOUNCE day, an <strong style="color:#ff9f0a">orange triangle</strong> a BOUNCE FAILING day. Hollow-looking smaller markers are PARTIAL signals.</li>
+      <li><strong>Bottom chart:</strong> the check-1 z score each day. Bars are coloured only on days big enough to score: <strong style="color:#30d158">green</strong> = selloff day with VIX under-reacting, <strong style="color:#ff9f0a">orange</strong> = rally day with VIX refusing to fall, grey = everything else. The dashed lines are the ±${vdNum(th.resid_z, 1)} thresholds.</li>
+    </ul>
+    <div>Judge the signals by eye on the top chart: did SPX turn in the days after a marker? With few signals, that tells you more than any average.</div>`);
+
+  // ---- recent signals table
+  const rs = d.recent_signals || [];
+  html += `<div class="section-header">Recent Signals</div>`;
+  if (!rs.length) html += `<div class="info-box">No signals in the stored history.</div>`;
+  else html += `<div style="overflow-x:auto"><table class="data-table"><thead><tr>
+      <th style="text-align:left">Date</th><th style="text-align:left">Signal</th><th>SPX</th><th>Day %</th><th>VIX</th><th>VVIX</th><th>Checks</th><th style="text-align:left">Retest of</th>
+    </tr></thead><tbody>${rs.map(r => {
+      const c = r.signal === "BOUNCE" ? "#30d158" : "#ff9f0a";
+      return `<tr>
+        <td style="text-align:left;color:#b0b0b4">${vdEsc(r.date)}</td>
+        <td style="text-align:left;color:${c};font-weight:700">${vdEsc(r.signal)}${r.quality === "partial" ? ' <span style="color:#ffd60a;font-weight:500">(partial)</span>' : ""}</td>
+        <td>${vdNum(r.spx, 0)}</td>
+        <td style="color:${r.ret_pct < 0 ? "#ff6058" : "#4cd964"}">${vdSigned(r.ret_pct, 2)}</td>
+        <td>${vdNum(r.vix, 2)}</td><td>${vdNum(r.vvix, 1)}</td>
+        <td>${vdEsc(r.flags)} of ${vdEsc(r.available)} <span style="color:#a8a8ac">(${vdEsc((r.panels || []).map(x => x.replace("p", "")).join(", "))})</span></td>
+        <td style="text-align:left;color:#b0b0b4">${vdEsc(r.retest_reference || "—")}</td>
+      </tr>`; }).join("")}</tbody></table></div>`;
+
+  html += vdHowTo("How this relates to the 1-3-1 filter", `
+    <div>The Dashboard tab decides <em>whether the volatility regime allows a short-vol entry</em> (contango streak, VVIX, VIX/VIX9D, front spread). This tab is a separate question about <em>SPX direction over days to weeks</em>.</div>
+    <ul>
+      <li><strong style="color:#ff9f0a">BOUNCE FAILING</strong> means volatility is staying bid while price rises. That is a reason for extra care before opening a new short-vol structure, even with a good 1-3-1 score.</li>
+      <li><strong style="color:#30d158">BOUNCE</strong> means fear is not building on a selloff. It does not by itself make a short-vol entry safe: the regime rules on the Dashboard still decide.</li>
+    </ul>
+    <div>Both points are reasoning from how the signal is built, not a tested result. Until the thresholds are backtested, do not add this to the entry score.</div>`);
+
+  el.innerHTML = html;
+
+  // ---- charts
+  const H = d.history, labels = H.map(h => h.date.slice(5));
+  const grid = "#3a3a3e", tick = "#c8c8cc";
+  const mk = (sig, q) => H.map(h => (h.signal === sig && (q ? h.quality === q : true)) ? h.spx : null);
+  vdCharts.push(new Chart(document.getElementById("vdSpxChart").getContext("2d"), {
+    type: "line",
+    data: { labels, datasets: [
+      { label: "SPX", data: H.map(h => h.spx), borderColor: "#f0f0f2", borderWidth: 1.6, pointRadius: 0, tension: 0.15, fill: false, order: 3 },
+      { label: "BOUNCE", data: mk("BOUNCE", "full"), showLine: false, pointStyle: "triangle", pointRadius: 8, pointBackgroundColor: "#30d158", pointBorderColor: "#0b3d1a", order: 1 },
+      { label: "BOUNCE (partial)", data: mk("BOUNCE", "partial"), showLine: false, pointStyle: "triangle", pointRadius: 5, pointBackgroundColor: "#30d15866", pointBorderColor: "#30d158", order: 1 },
+      { label: "BOUNCE FAILING", data: mk("BOUNCE FAILING", "full"), showLine: false, pointStyle: "triangle", rotation: 180, pointRadius: 8, pointBackgroundColor: "#ff9f0a", pointBorderColor: "#4a2c00", order: 1 },
+      { label: "BOUNCE FAILING (partial)", data: mk("BOUNCE FAILING", "partial"), showLine: false, pointStyle: "triangle", rotation: 180, pointRadius: 5, pointBackgroundColor: "#ff9f0a66", pointBorderColor: "#ff9f0a", order: 1 },
+    ] },
+    options: { responsive: true, plugins: { legend: { labels: { color: "#e0e0e4", font: { size: 11 }, usePointStyle: true, filter: (it, data) => data.datasets[it.datasetIndex].data.some(v => v != null) } } },
+      scales: { x: { ticks: { color: tick, font: { size: 10 }, maxTicksLimit: 12 }, grid: { color: grid } }, y: { ticks: { color: tick, font: { size: 11 } }, grid: { color: grid } } } }
+  }));
+  const z = +th.resid_z || 1, dn = +th.down_day_pct, up = +th.up_day_pct;
+  vdCharts.push(new Chart(document.getElementById("vdZChart").getContext("2d"), {
+    type: "bar",
+    data: { labels, datasets: [
+      { type: "bar", label: "VIX reaction z", data: H.map(h => h.z_vix), borderRadius: 1, order: 2,
+        backgroundColor: H.map(h => (h.ret_pct != null && h.ret_pct <= dn && h.z_vix <= -z) ? "#30d158cc" : (h.ret_pct != null && h.ret_pct >= up && h.z_vix >= z) ? "#ff9f0acc" : "#6a6a70aa") },
+      { type: "line", label: "+threshold", data: H.map(() => z), borderColor: "#8a8a8e", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, order: 1 },
+      { type: "line", label: "-threshold", data: H.map(() => -z), borderColor: "#8a8a8e", borderDash: [4, 4], borderWidth: 1, pointRadius: 0, order: 1 },
+    ] },
+    options: { responsive: true, plugins: { legend: { display: false } },
+      scales: { x: { ticks: { color: tick, font: { size: 10 }, maxTicksLimit: 12 }, grid: { color: grid } }, y: { ticks: { color: tick, font: { size: 11 } }, grid: { color: grid } } } }
+  }));
+}
 </script>
 </body>
 </html>

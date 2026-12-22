@@ -1445,7 +1445,20 @@ function renderVolDiv() {
       </div>
       <div class="vd-banner-right">Close of <strong style="color:#ffffff">${vdEsc(st.date)}</strong><br>updated ${vdEsc(vdAgo(d.generated_utc))}</div>
     </div>`;
-  if (!th.calibrated) html += `<div class="vd-note warn"><strong style="color:#ffd60a">NOT CALIBRATED.</strong> Every threshold here is a starting value that has not been backtested on real data. Treat this as information, not a trade trigger. It is not part of the 1-3-1 Entry Readiness score.</div>`;
+  html += `<div class="vd-note info"><strong style="color:#5ac8fa">BACKTESTED 2012 TO 2026: CONTEXT, NOT A TRIGGER.</strong> The numbers on this tab are exact (they match Cboe's official closes). As a timing signal, neither side has a proven edge: after a <strong>BOUNCE</strong>, SPX did no better than after any other selloff day. <strong>BOUNCE FAILING</strong> flagged three real drops (Mar 2020, Sep 2022, Mar 2025), but across all 46 cases it was right only half the time. Use it to see whether fear is confirming the move, not to place a trade. It is not part of the 1-3-1 Entry Readiness score.</div>`;
+  html += vdHowTo("How the backtest was done", `
+    <div>Checks 1 to 3, SPX daily closes 2012-01-03 to 2026-12-18 (3,763 days). Check 4 has no past data, so it could not be tested; it starts counting from 2026-12-21.</div>
+    <ul>
+      <li><strong>Fair comparison:</strong> each BOUNCE is compared with every selloff day of the same size, each BOUNCE FAILING with every rally day, in the same calendar year. Signals within 10 trading days of each other count as one case.</li>
+      <li><strong>Luck test:</strong> the same number of ordinary days was drawn at random 4,000 times to see how often chance alone does as well.</li>
+      <li><strong>No hindsight:</strong> other thresholds were tuned on 2012 to 2019 only and then tried once on 2020 to 2026. None did better there than the ones in use, so they were kept.</li>
+    </ul>
+    <table>
+      <tr><th>Signal</th><th>Cases</th><th>SPX 10 days later vs comparison days</th><th>Went the signal's way</th><th>Chance alone does as well</th></tr>
+      <tr><td><strong style="color:#30d158">BOUNCE</strong></td><td>31</td><td>-0.19%</td><td>57%</td><td>62% of the time</td></tr>
+      <tr><td><strong style="color:#ff9f0a">BOUNCE FAILING</strong></td><td>46</td><td>-1.20% (only -0.18% without its 3 biggest cases)</td><td>50%</td><td>1% of the time, all from those 3 cases</td></tr>
+    </table>
+    <div>Plain version: BOUNCE FAILING's average looks strong only because it fired before the March 2020 crash and two other sharp drops. Take those three out and it is a coin flip. Backtest run 2026-12-21; scripts and full results are kept in the SHOPPA runbook.</div>`);
 
   html += `<div class="metrics">
       ${metricHTML("SPX", vdNum(st.spx, 0))}
@@ -1520,7 +1533,7 @@ function renderVolDiv() {
       <li><strong style="color:#ff9f0a">BOUNCE FAILING</strong> means volatility is staying bid while price rises. That is a reason for extra care before opening a new short-vol structure, even with a good 1-3-1 score.</li>
       <li><strong style="color:#30d158">BOUNCE</strong> means fear is not building on a selloff. It does not by itself make a short-vol entry safe: the regime rules on the Dashboard still decide.</li>
     </ul>
-    <div>Both points are reasoning from how the signal is built, not a tested result. Until the thresholds are backtested, do not add this to the entry score.</div>`);
+    <div>Both points are reasoning from how the signal is built. The 2012 to 2026 backtest found no proven edge for either side, so this stays out of the entry score.</div>`);
 
   el.innerHTML = html;
 

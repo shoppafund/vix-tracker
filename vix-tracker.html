@@ -231,18 +231,6 @@
   .vd-details td { padding: 5px 8px; border-bottom: 1px solid #3a3a3e; vertical-align: top; }
   .vd-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.06em; white-space: nowrap; }
 
-  /* ===== CHART ZOOM (added; cz- prefixed): click any chart to open it full screen ===== */
-  .chart-box canvas { cursor: zoom-in; }
-  body.cz-open { overflow: hidden; }
-  .cz-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(16,16,18,0.96); }
-  .cz-bar { position: absolute; top: 12px; left: 16px; right: 16px; height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .cz-title { color: #e0e0e4; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .cz-hint { color: #8a8a8e; font-size: 11px; margin-left: 10px; font-weight: 500; text-transform: none; letter-spacing: 0; }
-  .cz-close { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #6a6a70; background: #2c2c2e; color: #ffffff; font-size: 26px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .cz-close:hover, .cz-close:focus-visible { background: #ff453a; border-color: #ff453a; outline: none; }
-  .chart-box.cz-full { position: fixed; top: 68px; left: 16px; right: 16px; bottom: 16px; z-index: 10001; margin: 0; }
-  .chart-box.cz-full canvas { cursor: default; }
-  @media (max-width: 720px) { .cz-hint { display: none; } }
 
 </style>
 <script>window.__VIX_DATA__ = {"history": [{"date": "2026-03-03", "contracts": {"VXK26": 22.4, "VXM26": 22.35, "VXN26": 22.65, "VXQ26": 22.75}, "vix": 23.57, "vix9d": 24.61, "vvix": 116.04, "_session": "close"}, {"date": "2026-03-04", "contracts": {"VXK26": 21.6, "VXM26": 21.7, "VXN26": 22.2, "VXQ26": 22.35}, "vix": 21.15, "vix9d": 20.6, "vvix": 106.7, "_session": "close"}, {"date": "2026-03-05", "contracts": {"VXK26": 22.1, "VXM26": 22.15, "VXN26": 22.65, "VXQ26": 22.7}, "vix": 21.15, "vix9d": 23.02, "vvix": 113.74, "_session": "close"}, {"date": "2026-03-06", "contracts": {"VXK26": 23.8, "VXM26": 23.45, "VXN26": 23.55, "VXQ26": 23.45}, "vix": 29.49, "vix9d": 31.01, "vvix": 140.07, "_session": "close"}, {"date": "2026-03-07", "contracts": {"VXK26": 23.55, "VXM26": 23.2, "VXN26": 23.4, "VXQ26": 23.3}, "vix": 29.49, "vix9d": 31.01, "vvix": 140.07, "_session": "close"}, {"date": "2026-03-09", "contracts": {"VXK26": 22.6, "VXM26": 22.6, "VXN26": 23.0, "VXQ26": 23.05}, "vix": 25.67, "vix9d": 28.52, "vvix": 120.52, "_session": "close"}, {"date": "2026-03-10", "contracts": {"VXK26": 23.5, "VXM26": 23.35, "VXN26": 23.6}, "vix": 24.61, "vix9d": 26.25, "vvix": 123.12, "_session": "close"}, {"date": "2026-03-11", "contracts": {"VXK26": 23.2, "VXM26": 23.15, "VXN26": 23.45}, "vix": 24.74, "vix9d": 25.14, "vvix": 124.39, "_session": "close"}, {"date": "2026-03-12", "contracts": {"VXK26": 23.7, "VXM26": 23.45, "VXN26": 23.7}, "vix": 26.55, "vix9d": 27.93, "vvix": 128.45, "_session": "close"}, {"date": "2026-03-13", "contracts": {"VXK26": 23.85, "VXM26": 23.75, "VXN26": 23.95}, "vix": 27.35, "vix9d": 28.59, "vvix": 131.21, "_session": "close"}, {"date": "2026-03-16", "contracts": {"VXK26": 23.0, "VXM26": 22.95, "VXN26": 23.3}, "vix": 24.08, "vix9d": 25.09, "vvix": 119.25, "_session": "close"}, {"date": "2026-03-17", "contracts": {"VXK26": 22.65, "VXM26": 22.75, "VXN26": 23.1, "VXQ26": 23.2}, "vix": 22.48, "vix9d": 22.81, "vvix": 109.63, "_session": "close"}, {"date": "2026-03-18", "contracts": {"VXK26": 24.05, "VXM26": 23.75, "VXN26": 23.9, "VXQ26": 23.8}, "vix": 24.0, "vix9d": 24.6, "vvix": 122.54, "_session": "close"}, {"date": "2026-03-19", "contracts": {"VXJ26": 24.3, "VXK26": 23.75, "VXM26": 23.65, "VXN26": 23.8, "VXQ26": 23.8}, "vix": 24.78, "vix9d": 24.75, "vvix": 122.8, "_session": "close"}, {"date": "2026-03-20", "contracts": {"VXJ26": 25.65, "VXK26": 24.7, "VXM26": 24.4, "VXN26": 24.45, "VXQ26": 24.3}, "vix": 27.33, "vix9d": 27.51, "vvix": 128.5, "_session": "close"}, {"date": "2026-03-22", "contracts": {"VXJ26": 26.4, "VXK26": 25.0, "VXM26": 24.5, "VXN26": 24.45, "VXQ26": 24.25}, "vix": 26.78, "vix9d": 27.56, "vvix": 126.28, "_session": "test"}, {"date": "2026-03-23", "contracts": {"VXJ26": 24.05, "VXK26": 23.55, "VXM26": 23.4, "VXN26": 23.6, "VXQ26": 23.55}, "vix": 27.05, "vix9d": 27.05, "vvix": 122.01, "_vix_estimated": true, "_session": "close"}, {"date": "2026-03-24", "contracts": {"VXJ26": 25.0, "VXK26": 24.2, "VXM26": 23.9, "VXN26": 23.9, "VXQ26": 23.8}, "vix": 27.09, "vix9d": 28.54, "vvix": 125.27, "_session": "close"}, {"date": "2026-03-25", "contracts": {"VXJ26": 24.6, "VXK26": 23.95, "VXM26": 23.65, "VXN26": 23.75, "VXQ26": 23.65}, "vix": 26.22, "vix9d": 26.22, "vvix": 120.49, "_vix_estimated": true, "_session": "close"}, {"date": "2026-03-26", "contracts": {"VXJ26": 26.1, "VXK26": 24.95, "VXM26": 24.45, "VXN26": 24.35, "VXQ26": 24.15}, "vix": 28.21, "vix9d": 28.47, "vvix": 126.32, "_session": "close"}, {"date": "2026-03-27", "contracts": {"VXJ26": 28.1, "VXK26": 26.3, "VXM26": 25.45, "VXN26": 25.2, "VXQ26": 24.8}, "vix": 30.98, "vix9d": 30.92, "vvix": 130.85, "_session": "close"}, {"date": "2026-03-28", "contracts": {"VXJ26": 28.3, "VXK26": 26.35, "VXM26": 25.6, "VXN26": 25.25, "VXQ26": 24.9}, "vix": 31.05, "vix9d": 30.14, "vvix": 132.45, "_session": "test"}, {"date": "2026-03-30", "contracts": {"VXJ26": 28.5, "VXK26": 26.65, "VXM26": 25.85, "VXN26": 25.5, "VXQ26": 25.0}, "vix": 31.32, "vix9d": 31.45, "vvix": 129.76, "_session": "close"}, {"date": "2026-03-31", "contracts": {"VXJ26": 25.6, "VXK26": 24.75, "VXM26": 24.5, "VXN26": 24.45, "VXQ26": 24.25}, "vix": 26.12, "vix9d": 25.3, "vvix": 117.62, "_session": "close"}, {"date": "2026-04-01", "contracts": {"VXJ26": 24.7, "VXK26": 24.2, "VXM26": 24.05, "VXN26": 24.15, "VXQ26": 24.05}, "vix": 24.78, "vix9d": 23.78, "vvix": 116.7, "_session": "close"}, {"date": "2026-04-02", "contracts": {"VXJ26": 25.45, "VXK26": 24.45, "VXM26": 24.0, "VXN26": 24.05, "VXQ26": 23.9}, "vix": 24.55, "vix9d": 24.55, "vvix": 118.11, "_vix_estimated": true, "_session": "open"}, {"date": "2026-04-03", "contracts": {"VXJ26": 24.9, "VXK26": 24.15, "VXM26": 23.9, "VXN26": 23.9, "VXQ26": 23.75}, "vix": 23.87, "vix9d": 22.14, "vvix": 115.45, "_session": "close"}, {"date": "2026-04-06", "contracts": {"VXJ26": 24.15, "VXK26": 23.55, "VXM26": 23.35, "VXN26": 23.5, "VXQ26": 23.45}, "vix": 24.41, "vix9d": 24.11, "vvix": 113.81, "_session": "close"}, {"date": "2026-04-07", "contracts": {"VXJ26": 26.15, "VXK26": 24.6, "VXM26": 24.05, "VXN26": 24.05, "VXQ26": 23.85}, "vix": 27.43, "vix9d": 29.32, "vvix": 119.41, "_session": "close"}, {"date": "2026-04-08", "contracts": {"VXJ26": 21.8, "VXK26": 21.9, "VXM26": 22.05, "VXN26": 22.55, "VXQ26": 22.7}, "vix": 20.87, "vix9d": 27.78, "vvix": 117.3, "_session": "test"}, {"date": "2026-04-09", "contracts": {"VXJ26": 20.5, "VXK26": 21.35, "VXM26": 21.65, "VXN26": 22.15, "VXQ26": 22.25}, "vix": 19.74, "vix9d": 16.97, "vvix": 105.56, "_session": "close"}, {"date": "2026-04-10", "contracts": {"VXJ26": 20.6, "VXK26": 21.6, "VXM26": 21.85, "VXN26": 22.3, "VXQ26": 22.45}, "vix": 19.89, "vix9d": 17.74, "vvix": 108.91, "_session": "close"}], "currentEntry": {"date": "2026-04-10", "contracts": {"VXJ26": 20.6, "VXK26": 21.6, "VXM26": 21.85, "VXN26": 22.3, "VXQ26": 22.45}, "vix": 19.89, "vix9d": 17.74, "vvix": 108.91, "_session": "close"}, "contractInfo": {"contracts": ["VXJ26", "VXK26", "VXM26", "VXN26", "VXQ26"], "labels": {"VXJ26": "Apr26", "VXK26": "May26", "VXM26": "Jun26", "VXN26": "Jul26", "VXQ26": "Aug26"}}};</script>
@@ -1507,7 +1495,7 @@ function renderVolDiv() {
       <li><strong>Bottom chart:</strong> the check-1 z score each day. Bars are coloured only on days big enough to score: <strong style="color:#30d158">green</strong> = selloff day with VIX under-reacting, <strong style="color:#ff9f0a">orange</strong> = rally day with VIX refusing to fall, grey = everything else. The dashed lines are the ±${vdNum(th.resid_z, 1)} thresholds.</li>
     </ul>
     <div>Judge the signals by eye on the top chart: did SPX turn in the days after a marker? With few signals, that tells you more than any average.</div>
-    <div style="margin-top:6px">Click any chart to open it full screen. Close it with the X, the Esc key, or a click outside the chart.</div>`);
+    <div style="margin-top:6px">Press the full screen button (top right corner of any chart) to open it full screen. Close it with the X, the Esc key, or a click outside the chart.</div>`);
 
   // ---- recent signals table
   const rs = d.recent_signals || [];
@@ -1567,97 +1555,6 @@ function renderVolDiv() {
   }));
 }
 </script>
-<script>
-// ========== CHART ZOOM (added) ==========
-// Click any chart (all three tabs) to open it full screen. Close with the X, the Esc key, or a click
-// outside the chart. Clicks on a chart's legend keep their normal job (hide/show a line).
-// The chart is never moved or redrawn from data: its own box is pinned to the screen and Chart.js
-// resizes it, then it is put back with its original shape.
-(function () {
-  let open = null;
-
-  function inLegend(chart, x, y) {
-    const l = chart.legend;
-    return !!(l && l.options && l.options.display !== false && x >= l.left && x <= l.right && y >= l.top && y <= l.bottom);
-  }
-
-  function titleFor(box) {
-    const prev = box.previousElementSibling;
-    return prev && prev.classList.contains("section-header") ? prev.textContent.trim() : "Chart";
-  }
-
-  function refit(chart) {
-    chart.stop();
-    chart.resize();
-    requestAnimationFrame(() => { chart.resize(); });
-  }
-
-  function zoom(canvas, chart) {
-    const box = canvas.parentElement;
-    const overlay = document.createElement("div");
-    overlay.className = "cz-overlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    const bar = document.createElement("div");
-    bar.className = "cz-bar";
-    const title = document.createElement("div");
-    title.className = "cz-title";
-    title.textContent = titleFor(box);
-    const hint = document.createElement("span");
-    hint.className = "cz-hint";
-    hint.textContent = "Esc or click outside to close";
-    title.appendChild(hint);
-    const btn = document.createElement("button");
-    btn.className = "cz-close";
-    btn.type = "button";
-    btn.setAttribute("aria-label", "Close full screen chart");
-    btn.textContent = "\u00d7";
-    btn.addEventListener("click", close);
-    bar.appendChild(title);
-    bar.appendChild(btn);
-    overlay.appendChild(bar);
-    overlay.addEventListener("click", e => { if (e.target !== btn) close(); });
-    // spacer keeps the page the same height so nothing jumps while the box is pinned
-    const spacer = document.createElement("div");
-    spacer.style.height = box.offsetHeight + "px";
-    spacer.style.marginBottom = getComputedStyle(box).marginBottom;
-    box.parentNode.insertBefore(spacer, box);
-    const keepRatio = chart.options.maintainAspectRatio;
-    const shape = chart.aspectRatio;   // Chart.js 4 overwrites its remembered shape while full screen
-    document.body.appendChild(overlay);
-    document.body.classList.add("cz-open");
-    box.classList.add("cz-full");
-    chart.options.maintainAspectRatio = false;
-    refit(chart);
-    open = { chart, box, spacer, overlay, keepRatio, shape };
-    btn.focus();
-  }
-
-  function close() {
-    if (!open) return;
-    const { chart, box, spacer, overlay, keepRatio, shape } = open;
-    open = null;
-    box.classList.remove("cz-full");
-    spacer.remove();
-    overlay.remove();
-    document.body.classList.remove("cz-open");
-    chart.options.maintainAspectRatio = keepRatio;
-    if (shape) chart.options.aspectRatio = shape;   // back to the exact shape it had on the page
-    refit(chart);
-  }
-
-  document.addEventListener("click", e => {
-    if (open) return;
-    const c = e.target;
-    if (!(c instanceof HTMLCanvasElement) || !c.closest(".chart-box") || typeof Chart === "undefined") return;
-    const chart = Chart.getChart(c);
-    if (!chart) return;
-    const r = c.getBoundingClientRect();
-    if (inLegend(chart, e.clientX - r.left, e.clientY - r.top)) return;
-    zoom(c, chart);
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-})();
-</script>
+<script src="shoppa-fullscreen.js"></script>
 </body>
 </html>

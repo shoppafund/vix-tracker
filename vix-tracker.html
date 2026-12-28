@@ -638,19 +638,15 @@ function getEntryScore() {
   const vvixPts = vvix < 110 ? 25 : vvix < 115 ? 15 : vvix < 120 ? 5 : 0;
   score += vvixPts;
   breakdown.push({ label: `VVIX: ${vvix.toFixed(1)}`, detail: vvix < 110 ? "< 110 calm ✓" : vvix < 115 ? "110–115 elevated" : vvix < 120 ? "115–120 high" : "> 120 extreme ✗", pts: vvixPts, max: 25, pass: vvix < 110, warn: vvix >= 110 && vvix < 120 });
-  // VIX/VIX9D scoring — symmetric around 1.0:
-  //   ratio in [1.00, 1.10] → calm (full 20 pts)
+  // VIX/VIX9D scoring:
+  //   ratio of 1.00 or higher → calm (full 20 pts). Owner decision 2026-12-27.
   //   ratio in [0.97, 1.00) → front-end mild stress (VIX9D ABOVE VIX): 8 pts
-  //   ratio in (1.10, 1.15] → 9-day below 30-day, usually calm: 10 pts
   //   ratio < 0.97 (real inversion) → 0 pts
-  //   ratio > 1.15 → 0 pts under the current rule, although it has usually meant a calm market
   const ratio = vix9d > 0 ? vix / vix9d : 0;
   let ratioPts = 0, ratioDetail = "—";
-  if (ratio >= 1.00 && ratio <= 1.10) { ratioPts = 20; ratioDetail = "1.00–1.10 calm ✓"; }
+  if (ratio >= 1.00) { ratioPts = 20; ratioDetail = "1.00 or higher, calm ✓"; }
   else if (ratio >= 0.97 && ratio < 1.00) { ratioPts = 8; ratioDetail = "VIX9D > VIX (front-end caution)"; }
-  else if (ratio > 1.10 && ratio <= 1.15) { ratioPts = 10; ratioDetail = "1.10–1.15 usually calm, full points stop at 1.10"; }
-  else if (ratio < 0.97) { ratioPts = 0; ratioDetail = "VIX9D ≫ VIX (front-end inverted ✗)"; }
-  else { ratioPts = 0; ratioDetail = "> 1.15 usually calm, but this rule gives points only up to 1.15"; }
+  else if (ratio > 0) { ratioPts = 0; ratioDetail = "VIX9D ≫ VIX (front-end inverted ✗)"; }
   score += ratioPts;
   const ratioPass = ratioPts >= 20;
   const ratioWarn = ratioPts > 0 && ratioPts < 20;

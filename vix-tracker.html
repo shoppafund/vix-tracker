@@ -307,8 +307,9 @@
       <ul style="margin:0 0 10px 18px;padding:0">
         <li><strong style="color:#ffffff">White (VIX Spot)</strong> — 30-day implied vol on SPX. The headline VIX.</li>
         <li><strong style="color:#ff9f0a">Orange (VIX9D)</strong> — 9-day implied vol. More reactive to near-term event risk.</li>
-        <li><strong style="color:#5ac8fa">Blue dashed (Front Future)</strong> — what the market expects VIX to be ~30 days out.</li>
+        <li><strong style="color:#5ac8fa">Blue dashed (Front Future)</strong> — the price today for VIX when the nearest futures contract expires, which is 0 to 5 weeks away.</li>
       </ul>
+      <div style="margin-bottom:8px"><strong style="color:#ffffff">What VIX/VIX9D says:</strong> a high ratio means 9 day volatility is well below 30 day volatility, which has usually been a calm market. From January 2011 to December 2026 the ratio closed above 1.15 on 21% of days, and VIX was above 25 on only 2.6% of those days. When the ratio was below 0.97, VIX was above 25 on 32% of days. Source: Cboe daily closes.</div>
       <div style="margin-bottom:6px"><strong style="color:#30d158">Healthy / calm pattern:</strong> Blue dashed on top, white in middle, orange at the bottom. Textbook contango calm — the future is priced higher than now, and 9-day is calmer than 30-day.</div>
       <div style="margin:10px 0 6px 0"><strong style="color:#ff9f0a">Three stress patterns to watch (in order of severity):</strong></div>
       <ol style="margin:0 0 10px 18px;padding:0">
@@ -347,7 +348,7 @@
   Sustained Inversion = 3+ consecutive days. Regime Shift Warning = sustained inversion + VVIX &gt; 120.<br>
   <strong>Long vol:</strong> LONG VOL FAVORED when curve is inverted or stress signals are firing. VOL DECAY WARNING when contango returns — long vol positions face headwinds.<br>
   <strong>1-3-1 entry:</strong> Score &ge;75 = strong entry window for short-vol structures. Only valid during contango.<br>
-  <strong>OPEX/Vanna-Charm:</strong> VIX may be artificially suppressed in the 4 days before VIX expiration (3rd Wednesday). A 75+ score during OPEX week warrants caution — wait for post-OPEX reset. VVIX/VIX ratio &gt;5.1x is a pin detection signal.
+  <strong>OPEX/Vanna-Charm:</strong> VIX may be artificially suppressed in the 4 days before VIX expiration (30 days before the third Friday of the next month, usually a Wednesday). A 75+ score during OPEX week warrants caution — wait for post-OPEX reset. VVIX/VIX ratio &gt;5.1x is a pin detection signal only together with VVIX above 108. The ratio alone is common: its median is 5.67x and the middle half of days ran 4.95 to 6.35x (Cboe daily closes, January 2011 to December 2026).
 </div>
 
 <script>
@@ -365,18 +366,18 @@ let editMode = false;
 let dataSource = "none";
 
 // ========== OPEX CALENDAR ==========
-// VIX OPEX = Wednesday 30 days before 3rd Friday of following month
+// VIX OPEX = 30 days before the 3rd Friday of the following month (one day earlier when that Friday is a holiday)
 // Hardcoded CBOE official dates for accuracy (matches fetcher)
 const VIX_OPEX_DATES = [
   "2025-01-22","2025-02-19","2025-03-18","2025-04-16","2025-05-21",
   "2025-06-18","2025-07-16","2025-08-20","2025-09-17","2025-10-22",
   "2025-11-19","2025-12-17",
-  "2026-01-21","2026-02-18","2026-03-03","2026-04-15","2026-05-19",
+  "2026-01-21","2026-02-18","2026-03-18","2026-04-15","2026-05-19",
   "2026-06-17","2026-07-22","2026-08-19","2026-09-16","2026-10-21",
   "2026-11-18","2026-12-16",
-  "2027-01-20","2027-02-17","2027-03-17","2027-04-21","2027-05-19",
+  "2027-01-20","2027-02-17","2027-03-17","2027-04-21","2027-05-18",
   "2027-06-16","2027-07-21","2027-08-18","2027-09-15","2027-10-20",
-  "2027-11-17","2027-12-15"
+  "2027-11-17","2027-12-22"
 ];
 
 function getOpexStatus() {
@@ -408,7 +409,7 @@ function getVvixVixDivergence() {
   if (frontSpread(current) > 0) return { active: false };
   // Divergence = curve in contango but VVIX elevated relative to calm VIX spot
   // suggesting dealer hedging (Vanna/Charm) may be pinning VIX artificially low.
-  const vvixVixRatio = vvix / vix;  // normal ~4.5-5.0; high >5.1 suggests VIX suppressed
+  const vvixVixRatio = vvix / vix;  // Cboe closes 2011 to 2026: median 5.67, middle half 4.95 to 6.35, so > 5.1 alone is common
   const vix9dAboveVix = vix9d > vix;
   const vixLooksCalm = vix < 22;
   const vvixElevated = vvix > 108;
@@ -446,6 +447,21 @@ function frontSpread(entry) {
   const keys = getContractKeys(entry);
   if (keys.length < 2) return 0;
   return entry.contracts[keys[0]] - entry.contracts[keys[1]];
+}
+
+// Front spread of ONE stored row, from that row's own contracts. Returns null when the row has
+// fewer than two prices, or when the contract that was the front month on that date is missing
+// (March 2026 rows start at the third contract), so a wrong number is never shown.
+function rowFrontSpread(row) {
+  const keys = getContractKeys(row);
+  if (keys.length < 2 || !row.date) return null;
+  const nextOpex = VIX_OPEX_DATES.find(d => d >= row.date);
+  if (nextOpex) {
+    const front = parseInt(nextOpex.slice(0, 4), 10) * 100 + parseInt(nextOpex.slice(5, 7), 10);
+    if (_vxExpiryKey(keys[0]) > front + (nextOpex === row.date ? (front % 100 === 12 ? 89 : 1) : 0)) return null;
+  }
+  if (_vxExpiryKey(keys[1]) - _vxExpiryKey(keys[0]) !== (_vxExpiryKey(keys[0]) % 100 === 12 ? 89 : 1)) return null;  // second month missing
+  return row.contracts[keys[0]] - row.contracts[keys[1]];
 }
 
 // ========== DATA LOADING ==========
@@ -625,15 +641,16 @@ function getEntryScore() {
   // VIX/VIX9D scoring — symmetric around 1.0:
   //   ratio in [1.00, 1.10] → calm (full 20 pts)
   //   ratio in [0.97, 1.00) → front-end mild stress (VIX9D ABOVE VIX): 8 pts
-  //   ratio in (1.10, 1.15] → elevated: 10 pts
-  //   ratio < 0.97 (real inversion) OR > 1.15 (spike) → 0 pts
+  //   ratio in (1.10, 1.15] → 9-day below 30-day, usually calm: 10 pts
+  //   ratio < 0.97 (real inversion) → 0 pts
+  //   ratio > 1.15 → 0 pts under the current rule, although it has usually meant a calm market
   const ratio = vix9d > 0 ? vix / vix9d : 0;
   let ratioPts = 0, ratioDetail = "—";
   if (ratio >= 1.00 && ratio <= 1.10) { ratioPts = 20; ratioDetail = "1.00–1.10 calm ✓"; }
   else if (ratio >= 0.97 && ratio < 1.00) { ratioPts = 8; ratioDetail = "VIX9D > VIX (front-end caution)"; }
-  else if (ratio > 1.10 && ratio <= 1.15) { ratioPts = 10; ratioDetail = "1.10–1.15 elevated"; }
+  else if (ratio > 1.10 && ratio <= 1.15) { ratioPts = 10; ratioDetail = "1.10–1.15 usually calm, full points stop at 1.10"; }
   else if (ratio < 0.97) { ratioPts = 0; ratioDetail = "VIX9D ≫ VIX (front-end inverted ✗)"; }
-  else { ratioPts = 0; ratioDetail = "> 1.15 spiking ✗"; }
+  else { ratioPts = 0; ratioDetail = "> 1.15 usually calm, but this rule gives points only up to 1.15"; }
   score += ratioPts;
   const ratioPass = ratioPts >= 20;
   const ratioWarn = ratioPts > 0 && ratioPts < 20;
@@ -761,7 +778,7 @@ function render() {
   document.getElementById("top-metrics").innerHTML = [
     metricHTML("VIX Spot", current.vix, { alert: current.vix > 30 }),
     metricHTML("VIX9D", current.vix9d),
-    metricHTML("VIX/VIX9D", ratio, { sub: ratio < 0.97 ? "⚠ VIX9D > VIX (front-end stress)" : ratio < 1.0 ? "VIX9D > VIX (caution)" : ratio > 1.15 ? "⚠ elevated" : ratio > 1.10 ? "slightly elevated" : "normal" }),
+    metricHTML("VIX/VIX9D", ratio, { sub: ratio < 0.97 ? "⚠ VIX9D > VIX (front-end stress)" : ratio < 1.0 ? "VIX9D > VIX (caution)" : ratio > 1.10 ? "9 day well below 30 day, usually calm" : "normal" }),
     metricHTML("VVIX", current.vvix, { alert: current.vvix > 120 }),
     metricHTML("VIX Premium", isNaN(vixPrem) ? "—" : vixPrem, { sub: "spot − front future" }),
   ].join("");
@@ -910,11 +927,12 @@ function render() {
       lvInactive: "neutral"
     },
     {
-      label: "VIX/VIX9D ratio > 1.15",
+      label: "VIX/VIX9D ratio > 1.15 (usually calm, not stress)",
       active: ratio > 1.15,
       critical: false,
-      lvFavorable: true,
-      lvActive: "LONG VOL ✓",
+      lvFavorable: false,
+      lvNeutral: true,
+      lvActive: "CALM",
       lvInactive: "neutral"
     },
     {
@@ -971,7 +989,7 @@ function render() {
       <span style="font-size:12px;color:#e0e0e4;text-align:right;padding-right:2px;font-weight:700">Long Vol</span>
     </div>` +
     signals.map(s => {
-      const dc = s.active ? (s.critical ? "#ff3b5c" : "#ffd60a") : "#5a5a60";
+      const dc = s.active ? (s.lvNeutral ? "#c8c8cc" : s.critical ? "#ff3b5c" : "#ffd60a") : "#5a5a60";
       const textColor = s.active ? "#ffffff" : "#9a9a9e";
       const textSize = s.active ? "15px" : "13px";
       const textWeight = s.active ? "700" : "400";
@@ -980,7 +998,9 @@ function render() {
 
       let lvColor, lvBg, lvBorder, lvText;
       if (s.active) {
-        if (s.lvFavorable) {
+        if (s.lvNeutral) {
+          lvColor = "#c8c8cc"; lvBg = "rgba(255,255,255,0.06)"; lvBorder = "transparent"; lvText = s.lvActive;
+        } else if (s.lvFavorable) {
           lvColor = "#4cd964"; lvBg = "rgba(76,217,100,0.18)"; lvBorder = "rgba(76,217,100,0.5)"; lvText = s.lvActive;
         } else {
           lvColor = "#ff9f0a"; lvBg = "rgba(255,159,10,0.18)"; lvBorder = "rgba(255,159,10,0.5)"; lvText = s.lvActive;
@@ -1067,7 +1087,7 @@ function renderOpexBanner() {
       ? "⚠️ VVIX/VIX DIVERGENCE DETECTED — POSSIBLE VIX PIN"
       : "🔔 VVIX/VIX DIVERGENCE — MONITOR FOR SUPPRESSION";
     sub = `VVIX elevated relative to VIX spot (ratio ${divg.ratio}x). VIX may be artificially suppressed by dealer hedging. ${divg.vix9dAbove ? "VIX9D is above VIX — near-term vol pricing above spot." : ""}`;
-    right = `<div style="font-weight:700;color:#ff9f0a">Ratio: ${divg.ratio}x</div><div>Normal range: 4.5–5.0x</div>`;
+    right = `<div style="font-weight:700;color:#ff9f0a">Ratio: ${divg.ratio}x</div><div>Median 5.67x, middle half 4.95 to 6.35x (Cboe closes, 2011 to 2026)</div>`;
   }
 
   el.innerHTML = `<div class="opex-banner">
@@ -1130,17 +1150,17 @@ function renderOpexPanel() {
       <tr><th>Signal</th><th>What to Look For</th><th>What It Means</th></tr>
       <tr>
         <td>VVIX/VIX ratio</td>
-        <td>Ratio above 5.1x (normal: 4.5–5.0x)</td>
+        <td>Ratio above 5.1x with VVIX above 108. The ratio alone is common: median 5.67x, middle half 4.95 to 6.35x (Cboe closes, 2011 to 2026)</td>
         <td>VVIX is elevated but VIX looks calm — divergence = possible pin</td>
       </tr>
       <tr>
         <td>VIX9D vs VIX</td>
         <td>VIX9D above VIX spot</td>
-        <td>9-day vol pricing above 30-day = near-term is being held down by OPEX mechanics</td>
+        <td>Traders are paying more for the next 9 days than for the next 30. That is usually nervousness, even if VIX itself is being held down by OPEX hedging</td>
       </tr>
       <tr>
         <td>Calendar position</td>
-        <td>Within 4 days of VIX OPEX (3rd Wednesday)</td>
+        <td>Within 4 days of VIX OPEX (dates listed below)</td>
         <td>Highest risk window for artificial compression</td>
       </tr>
       <tr>
@@ -1228,12 +1248,13 @@ function resetAll() {
 }
 
 function exportCSV() {
-  const keys = CONTRACTS.length > 0 ? CONTRACTS : (current ? getContractKeys(current) : []);
+  // Every contract that appears in the history, in expiry order, so each row carries its own prices.
+  const keys = [...new Set(history.flatMap(r => getContractKeys(r)))].sort((a, b) => _vxExpiryKey(a) - _vxExpiryKey(b));
   const h = ["Date", ...keys.map(c => LABELS[c] || c), "VIX", "VIX9D", "VVIX", "FrontSpread"];
   const rows = history.map(r => {
-    const validKeys = keys.filter(k => r.contracts[k] > 0);
-    const fs = validKeys.length >= 2 ? ((r.contracts[validKeys[0]] || 0) - (r.contracts[validKeys[1]] || 0)).toFixed(4) : "";
-    return [r.date, ...keys.map(c => (r.contracts[c] || 0).toFixed(2)), (r.vix || 0).toFixed(2), (r.vix9d || 0).toFixed(2), (r.vvix || 0).toFixed(2), fs];
+    const rfs = rowFrontSpread(r);
+    const fs = rfs === null ? "" : rfs.toFixed(4);
+    return [r.date, ...keys.map(c => r.contracts[c] > 0 ? r.contracts[c].toFixed(2) : ""), (r.vix || 0).toFixed(2), (r.vix9d || 0).toFixed(2), (r.vvix || 0).toFixed(2), fs];
   });
   const csv = [h, ...rows].map(r => r.join(",")).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -1259,8 +1280,7 @@ function renderHistory() {
         <th style="text-align:left">Date</th>${keys.map(c => `<th>${LABELS[c] || c}</th>`).join("")}<th>VIX</th><th>9D</th><th>VVIX</th><th>Front Spd</th><th>Long Vol</th>
       </tr></thead><tbody>
         ${[...history].reverse().map(row => {
-          const validK = keys.filter(k => row.contracts[k] > 0);
-          const fs = validK.length >= 2 ? (row.contracts[validK[0]] || 0) - (row.contracts[validK[1]] || 0) : null;
+          const fs = rowFrontSpread(row);
           const lvFav = fs !== null && fs > 0;
           const lvLabel = fs === null ? "—" : lvFav ? "FAVORED" : "DECAY";
           const lvColor = fs === null ? "#555" : lvFav ? "#ff9500" : "#30d158";
@@ -1270,7 +1290,7 @@ function renderHistory() {
             <td style="color:${row.vix > 30 ? '#ff2d55' : '#ffffff'}">${(row.vix || 0).toFixed(2)}</td>
             <td>${(row.vix9d || 0).toFixed(2)}</td>
             <td style="color:${row.vvix > 120 ? '#ff2d55' : row.vvix > 110 ? '#ffd60a' : '#ffffff'}">${(row.vvix || 0).toFixed(2)}</td>
-            <td style="font-weight:600;color:${fs > 0 ? '#ff2d55' : '#30d158'}">${fs !== null ? fs.toFixed(3) : '—'}</td>
+            <td style="font-weight:600;color:${fs === null ? '#555' : fs > 0 ? '#ff2d55' : '#30d158'}">${fs !== null ? fs.toFixed(3) : '—'}</td>
             <td style="font-weight:600;font-size:9px;color:${lvColor}">${lvLabel}</td>
           </tr>`;
         }).join("")}
@@ -1279,10 +1299,7 @@ function renderHistory() {
     <div style="margin-top:10px"><button class="btn-export" onclick="exportCSV()">EXPORT CSV</button></div>`;
 
   const dates = history.map(h => h.date.slice(5));
-  const fsArr = history.map(h => {
-    const vk = keys.filter(k => h.contracts[k] > 0);
-    return vk.length >= 2 ? (h.contracts[vk[0]] || 0) - (h.contracts[vk[1]] || 0) : 0;
-  });
+  const fsArr = history.map(h => rowFrontSpread(h));
   const co = (noLeg) => ({ responsive: true, plugins: { legend: { display: !noLeg, labels: { color: "#e0e0e4", font: { size: 12 } } } }, scales: { x: { ticks: { color: "#c8c8cc", font: { size: 11 } }, grid: { color: "#3a3a3e" } }, y: { ticks: { color: "#c8c8cc", font: { size: 11 } }, grid: { color: "#3a3a3e" } } } });
   new Chart(document.getElementById("spreadHistChart").getContext("2d"), {
     type: "bar", data: { labels: dates, datasets: [{ data: fsArr, backgroundColor: fsArr.map(v => v > 0 ? "#ff2d55aa" : "#30d158aa"), borderRadius: 2 }] }, options: co(true)
@@ -1433,7 +1450,7 @@ function renderVolDiv() {
       </div>
       <div class="vd-banner-right">Close of <strong style="color:#ffffff">${vdEsc(st.date)}</strong><br>updated ${vdEsc(vdAgo(d.generated_utc))}</div>
     </div>`;
-  html += `<div class="vd-note info"><strong style="color:#5ac8fa">BACKTESTED 2012 TO 2026: CONTEXT, NOT A TRIGGER.</strong> The numbers on this tab are exact (they match Cboe's official closes). As a timing signal, neither side has a proven edge: after a <strong>BOUNCE</strong>, SPX did no better than after any other selloff day. <strong>BOUNCE FAILING</strong> flagged three real drops (Mar 2020, Sep 2022, Mar 2025), but across all 46 cases it was right only half the time. Use it to see whether fear is confirming the move, not to place a trade. It is not part of the 1-3-1 Entry Readiness score.</div>`;
+  html += `<div class="vd-note info"><strong style="color:#5ac8fa">BACKTESTED 2012 TO 2026: CONTEXT, NOT A TRIGGER.</strong> VIX, VVIX and VIX/VIX3M on this tab are Cboe's official closes. The newest day is provisional until Cboe confirms it the next morning. As a timing signal, neither side has a proven edge: after a <strong>BOUNCE</strong>, SPX did no better than after any other selloff day. <strong>BOUNCE FAILING</strong> flagged three real drops (Mar 2020, Sep 2022, Mar 2025), but across all 46 cases it was right only half the time. Use it to see whether fear is confirming the move, not to place a trade. It is not part of the 1-3-1 Entry Readiness score.</div>`;
   html += vdHowTo("How the backtest was done", `
     <div>Checks 1 to 3, SPX daily closes 2012-01-03 to 2026-12-18 (3,763 days). Check 4 has no long history: IBKR keeps SPX option prices only back to November 2026.</div>
     <div style="margin-top:6px"><strong>Check 4, rebuilt 2026-11-12 to 2026-12-18</strong> from IBKR's 16:00 ET option prices (it matches the live reading to within 0.02 vol points) and loaded into this tab. On 14 big-move days it agreed with checks 1 to 3 on all but two, and fired on two selloffs (Dec 14 and 15, both BOUNCE days). Far too few days to judge an edge; live collection continues daily.</div>
